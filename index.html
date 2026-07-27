@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Identity | Saksham Gautam</title>
+    <!-- Google Fonts for clean typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        /* ----- RESET & GLOBAL STYLES ----- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #121212; /* Dark Mode Background */
+            color: #FFFFFF; /* White Text */
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        /* Container for consistent width */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ----- TYPOGRAPHY ----- */
+        h1, h2, h3 {
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+        }
+        h2 {
+            font-size: 2.5rem;
+            border-bottom: 3px solid #00ADB5; /* Accent Color */
+            display: inline-block;
+            padding-bottom: 5px;
+            margin-bottom: 1.5rem;
+        }
+        p {
+            margin-bottom: 1rem;
+            color: #E0E0E0; /* Slightly lighter for readability */
+        }
+
+        /* ----- LINKS & BUTTONS ----- */
+        a {
+            color: #00ADB5;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        a:hover {
+            color: #ffffff;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #00ADB5;
+            color: #121212;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: none;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
+        .btn:hover {
+            background: #ffffff;
+            color: #121212;
+            transform: scale(1.02);
+        }
+
+        /* ----- NAVIGATION (F-Layout: top-left to right) ----- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid #333;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #FFFFFF;
+        }
+        .logo span {
+            color: #00ADB5;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+        .nav-links a {
+            color: #E0E0E0;
+            font-weight: 600;
+            padding: 5px 0;
+            border-bottom: 2px solid transparent;
+            transition: border-color 0.3s ease, color 0.3s ease;
+        }
+        .nav-links a:hover {
+            color: #FFFFFF;
+            border-bottom-color: #00ADB5;
+        }
+
+        /* Mobile Nav Toggle (Hamburger) */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+        .menu-toggle span {
+            display: block;
+            width: 28px;
+            height: 3px;
+            background: #FFFFFF;
+            border-radius: 3px;
+            transition: 0.3s;
+        }
+
+        /* ----- SECTIONS ----- */
+        section {
+            margin-bottom: 80px;
+            padding: 20px 0;
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+        .hero-content {
+            flex: 1 1 300px;
+        }
+        .hero-content .subtitle {
+            font-size: 1.2rem;
+            color: #00ADB5;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        .hero-content .tagline {
+            font-size: 1.2rem;
+            margin-top: 10px;
+        }
+        .hero-image {
+            flex: 0 0 250px;
+            text-align: center;
+        }
+        .hero-image img {
+            max-width: 100%;
+            border-radius: 50%;
+            border: 5px solid #00ADB5;
+            padding: 5px;
+        }
+
+        /* Placeholder for a profile picture */
+        .profile-placeholder {
+            width: 200px;
+            height: 200px;
+            background: #333;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            color: #00ADB5;
+            border: 5px solid #00ADB5;
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .skill-item {
+            background: #1E1E1E;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+            border-left: 4px solid #00ADB5;
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+        .skill-item:hover {
+            transform: translateY(-5px);
+            background: #2A2A2A;
+        }
+
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+        .project-card {
+            background: #1E1E1E;
+            padding: 25px;
+            border-radius: 8px;
+            border-bottom: 4px solid #00ADB5;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+        }
+        .project-card h3 {
+            color: #00ADB5;
+        }
+
+        /* Contact Form */
+        .contact-form {
+            background: #1E1E1E;
+            padding: 30px;
+            border-radius: 8px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 5px;
+            border: 1px solid #333;
+            background: #2A2A2A;
+            color: #FFFFFF;
+            font-family: 'Inter', sans-serif;
+            transition: border-color 0.3s ease;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #00ADB5;
+        }
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            border-top: 1px solid #333;
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        /* JavaScript interaction: dynamic year in footer */
+        #current-year {
+            color: #00ADB5;
+            font-weight: 700;
+        }
+
+        /* ----- RESPONSIVENESS (Media Queries) ----- */
+        @media (max-width: 768px) {
+            /* Mobile View - vertical stack */
+            .menu-toggle {
+                display: flex;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                text-align: center;
+                gap: 15px;
+                padding: 20px 0;
+            }
+            .nav-links.active {
+                display: flex;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+            }
+            h2 {
+                font-size: 2rem;
+            }
+
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+            }
+            .hero-image {
+                flex: 1 1 auto;
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            }
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+            .btn {
+                padding: 10px 20px;
+            }
+            .profile-placeholder {
+                width: 150px;
+                height: 150px;
+                font-size: 4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- ===== NAVIGATION ===== -->
+        <nav>
+            <div class="logo">saksham<span>.</span></div>
+            <!-- Hamburger Menu Toggle -->
+            <div class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+
+        <!-- ===== HERO SECTION ===== -->
+        <section class="hero" id="about">
+            <div class="hero-content">
+                <p class="subtitle">Cybersecurity &amp; Network Student</p>
+                <h1>Hi, I'm Saksham Gautam</h1>
+                <p class="tagline">Building secure, user-centric digital experiences.</p>
+                <p>I'm a BCS (Hons) student specializing in Cybersecurity. I study in Texas college of management and IT. I'm passionate about web development, network security, and creating digital identities that are both functional and secure.</p>
+                <a href="#projects" class="btn" style="margin-top: 15px;">View My Work</a>
+            </div>
+            <div class="hero-image">
+    
+                <div class="profile-placeholder">👤</div>
+            </div>
+        </section>
+
+        <!-- ===== SKILLS SECTION ===== -->
+        <section id="skills">
+            <h2>Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-item">HTML5 &amp; CSS3</div>
+                <div class="skill-item">JavaScript</div>
+                <div class="skill-item">Responsive Design</div>
+                <div class="skill-item">UI/UX Principles</div>
+                <div class="skill-item">Network Security</div>
+                <div class="skill-item">Git &amp; GitHub</div>
+            </div>
+        </section>
+
+        <!-- ===== PROJECTS SECTION ===== -->
+        <section id="projects">
+            <h2>Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <h3>Information Architecture Report</h3>
+                    <p>A course project mapping the sitemap, user flow, and F-layout planning for a website design built with HTML5 and CSS3.</p>
+                    <a href="#">Learn More →</a>
+                </div>
+                <div class="project-card">
+                    <h3>Network Scanner Tool</h3>
+                    <p>Python-based tool to scan and analyze local network devices, highlighting open ports.</p>
+                    <a href="#">Learn More →</a>
+                </div>
+                <div class="project-card">
+                    <h3>This Portfolio</h3>
+                    <p>A fully responsive, dark-mode portfolio built with HTML5, CSS Grid/Flexbox, and JavaScript.</p>
+                    <a href="#">Learn More →</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== CONTACT SECTION ===== -->
+        <section id="contact">
+            <h2>Contact Me</h2>
+            <div class="contact-form">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" name="name" placeholder="e.g. saksham gautam" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="saksham@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" placeholder="Write your message here..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn">Send Message</button>
+                </form>
+                <p id="formFeedback" style="margin-top: 15px; color: #00ADB5; font-weight: 600;"></p>
+            </div>
+        </section>
+
+        <!-- ===== FOOTER ===== -->
+        <footer>
+            <p>&copy; <span id="current-year"></span> Saksham Gautam. All rights reserved. Built with ❤️ and dark mode.</p>
+            <p style="margin-top: 5px;">
+                <a href="#">LinkedIn</a> | <a href="#">GitHub</a> | <a href="#">Twitter</a>
+            </p>
+        </footer>
+
+    </div>
+
+    <script>
+        // ===== JAVASCRIPT INTERACTIONS =====
+
+        // 1. Mobile Menu Toggle (Hamburger)
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', function() {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close menu when a link is clicked (on mobile)
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // 2. Smooth Scrolling for all internal links (Anchor links)
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // 3. Dynamic Year in Footer
+        const yearSpan = document.getElementById('current-year');
+        const currentYear = new Date().getFullYear();
+        yearSpan.textContent = currentYear;
+
+        // 4. Contact Form Submission (Simulated)
+        const contactForm = document.getElementById('contactForm');
+        const formFeedback = document.getElementById('formFeedback');
+
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault(); // Prevent actual page reload
+
+            // Get form values
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const message = document.getElementById('message').value.trim();
+
+            // Simple validation
+            if (name === '' || email === '' || message === '') {
+                formFeedback.textContent = '⚠️ Please fill in all fields.';
+                formFeedback.style.color = '#FF6B6B';
+                return;
+            }
+
+            // Simulate sending (like a success message)
+            formFeedback.textContent = `✅ Thank you, ${name}! Your message has been sent. (Simulated)`;
+            formFeedback.style.color = '#00ADB5';
+            contactForm.reset(); // Clear the form
+
+            // (In a real app, you'd send data to a server here)
+        });
+
+        // 5. Bonus: Console log to show JavaScript is working
+        console.log('Digital Identity Project loaded successfully!');
+    </script>
+</body>
+</html>
